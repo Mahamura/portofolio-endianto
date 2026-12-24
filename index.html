@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Endianto Harefa - Mahasiswa & Pengembang Web HTML, CSS, JavaScript, PHP, dan MySQL.">
+    <title>Portofolio | Endianto Harefa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Endianto<span>.dev</span></div>
+        <div class="nav-right">
+            <ul id="nav-links" class="nav-links">
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <button type="button" id="theme-toggle" class="theme-btn" title="Ganti Tema" aria-label="Ganti tema">🌙</button>
+            <button type="button" id="menu-toggle" class="menu-btn" title="Menu" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <img src="foto.jpg.jpeg" alt="Foto Profil Endianto Harefa" class="profile-img">
+            <h1>Halo, Saya <span>Endianto Harefa</span></h1>
+            <p>Mahasiswa & Pengembang Web Pemula yang fokus membangun aplikasi web fungsional dengan HTML, CSS, JavaScript, PHP, dan MySQL.</p>
+            <a href="#proyek" class="btn">Lihat Proyek Saya</a>
+        </div>
+    </header>
+
+    <section id="tentang" class="section">
+        <h2>Tentang Saya</h2>
+        <p class="desc">
+            Saya adalah mahasiswa yang sedang aktif mempelajari logika pemrograman, algoritma, dan pengembangan web full-stack menggunakan Visual Studio Code, XAMPP, dan phpMyAdmin.
+        </p>
+        <div class="skills">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+            <span>MySQL</span>
+            <span>Git</span>
+        </div>
+    </section>
+
+    <section id="proyek" class="section bg-light">
+        <h2>Proyek Terbaru</h2>
+
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="filter-btn" data-filter="php">PHP & MySQL</button>
+            <button type="button" class="filter-btn" data-filter="frontend">HTML, CSS, JS</button>
+        </div>
+
+        <div class="grid">
+            <div class="card" data-category="php" data-title="Sistem Pendaftaran Event" data-tech="PHP, PDO, MySQL" data-desc="Aplikasi web pendaftaran acara berbasis PHP, PDO, dan MySQL lengkap dengan fitur registrasi peserta, pencarian tiket, serta dashboard admin untuk mengelola daftar event.">
+                <h3>Sistem Pendaftaran Event</h3>
+                <p>Aplikasi web pendaftaran acara berbasis PHP, PDO, dan MySQL lengkap dengan fitur registrasi, pencarian tiket, dan dashboard admin.</p>
+                <span class="tag">PHP & MySQL</span>
+                <button type="button" class="detail-btn">Lihat Detail</button>
+            </div>
+
+            <div class="card" data-category="php" data-title="Database Kampus (db_kampus)" data-tech="PHP, MySQL, phpMyAdmin, XAMPP" data-desc="Sistem pengelolaan data mahasiswa dan perkuliahan menggunakan antarmuka web yang terhubung ke database MySQL di lingkungan lokal XAMPP.">
+                <h3>Database Kampus (db_kampus)</h3>
+                <p>Pengelolaan data mahasiswa dan perkuliahan menggunakan antarmuka web yang terhubung ke database MySQL di lingkungan lokal XAMPP.</p>
+                <span class="tag">PHP & phpMyAdmin</span>
+                <button type="button" class="detail-btn">Lihat Detail</button>
+            </div>
+
+            <div class="card" data-category="frontend" data-title="Antarmuka Dashboard Mobile" data-tech="HTML5, CSS3, JavaScript" data-desc="Prototipe halaman login, registrasi, dan dashboard pengguna yang dirancang dengan pendekatan mobile-first dalam satu file HTML, CSS, dan JavaScript.">
+                <h3>Antarmuka Dashboard Mobile</h3>
+                <p>Prototipe halaman login, registrasi, dan dashboard pengguna yang dirancang dengan pendekatan mobile-first menggunakan HTML, CSS, dan JS.</p>
+                <span class="tag">HTML, CSS, JS</span>
+                <button type="button" class="detail-btn">Lihat Detail</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="section">
+        <h2>Hubungi Saya</h2>
+        <p class="desc">Tertarik berdiskusi tentang proyek web atau kolaborasi? Kirim pesan langsung di bawah ini.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" placeholder="Nama lengkap Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@contoh.com" required>
+            </div>
+            <div class="form-group">
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan atau detail proyek..." required></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">Kirim Pesan</button>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Endianto Harefa. Dibuat dengan HTML & CSS di VS Code.</p>
+    </footer>
+
+    <!-- Modal Detail Proyek -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button type="button" id="close-modal" class="close-btn" title="Tutup" aria-label="Tutup modal">&times;</button>
+            <h3 id="modal-title">Judul Proyek</h3>
+            <span id="modal-tech" class="tag">Teknologi</span>
+            <p id="modal-desc">Deskripsi proyek...</p>
+        </div>
+    </div>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button type="button" id="back-to-top" class="back-to-top" title="Kembali ke atas" aria-label="Kembali ke atas">↑</button>
+
+</body>
+</html>
